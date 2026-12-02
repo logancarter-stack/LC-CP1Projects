@@ -6,14 +6,19 @@ def screen() :
  screen = t.Screen()
  screen.bgcolor("purple")
 
+def column_setup():
+ columns = {}
+ for x in range(1, 7):
+  columns[x] = {}
+  for i in range(1, 7):
+   columns[x][i] = r.randint(0,1)
+ return columns
 
-colums = []
-
-def row():
+def row_setup():
  rows = {}
- for x in range(6):
+ for x in range(1, 7):
   rows[x] = {}
-  for i in range(6):
+  for i in range(1, 7):
    rows[x][i] = r.randint(0,1)
  return rows
 
@@ -26,7 +31,22 @@ def square():
   square.right(90)
 
 def maze():
+ rows = row_setup()
+ columns = column_setup()
+ t.tracer(0)
  screen()
  square()
 
-print(setup_lists())
+def draw_maze(rows,columns):
+ for item in rows.values():
+  for subitem in item.values():
+   if subitem == 1:
+    t.pendown()
+
+# for moving the turtle down: t.teleport(-300, t.ycor()-100)
+
+ t.update()
+ t.done()
+
+maze()
+
